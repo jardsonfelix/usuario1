@@ -15,6 +15,6 @@ public class Endereco1DTO {
     private String cidade;
     private String estado;
     private String cep;
-   // private Long usuario_id;
+    private Long usuario_id;
 
 }
