@@ -60,4 +60,16 @@ public class Usuario1Service {
     public void deletarUsuarioPorEmail(String email){
         usuario1Repository.deleteByEmail(email);
     }
+
+    public Usuario1DTO atualizarDadosUsuario(Usuario1DTO dto, String token){
+        String email = jwtUtil.extrairEmailToken(token.substring(7));
+
+        //incriptar senha
+        dto.setSenha(dto.getSenha() != null ? passwordEncoder.encode(dto.getSenha()) : null);
+
+        Usuario1 usuario = usuario1Repository.findByEmail(email).orElseThrow(()->
+                new ResourceNotFoundException("Email não localizado!"));
+        Usuario1 usuarioAtualizado = usuario1Converter.updateUsuario(dto, usuario);
+        return usuario1Converter.paraUsuarioDTO(usuario1Repository.save(usuarioAtualizado));
+    }
 }

@@ -42,4 +42,10 @@ public class Usuario1Controller {
         usuario1Service.deletarUsuarioPorEmail(email);
         return ResponseEntity.ok().build();
     }
+
+    @PutMapping
+    public ResponseEntity<Usuario1DTO> atualizaDadoUsuario(@RequestBody Usuario1DTO dto,
+                                                           @RequestHeader("Authorization") String token){
+        return ResponseEntity.ok(usuario1Service.atualizarDadosUsuario(dto, token));
+    }
 }
