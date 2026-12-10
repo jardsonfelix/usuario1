@@ -67,14 +67,15 @@ public class Usuario1Converter {
         return dto.stream().map(this::paraEnderecoDTO).toList();
     }
 
-    public Endereco1DTO paraEnderecoDTO(Endereco1 dto){
+    public Endereco1DTO paraEnderecoDTO(Endereco1 endereco){
         return Endereco1DTO.builder()
-                .rua(dto.getRua())
-                .numero(dto.getNumero())
-                .cidade(dto.getCidade())
-                .complemento(dto.getComplemento())
-                .cep(dto.getCep())
-                .estado(dto.getEstado())
+                .id(endereco.getId())
+                .rua(endereco.getRua())
+                .numero(endereco.getNumero())
+                .cidade(endereco.getCidade())
+                .complemento(endereco.getComplemento())
+                .cep(endereco.getCep())
+                .estado(endereco.getEstado())
                 .build();
     }
 
@@ -82,10 +83,44 @@ public class Usuario1Converter {
         return dto.stream().map(this::paraTelefoneDTO).toList();
     }
 
-    public Telefone1DTO paraTelefoneDTO(Telefone1 dto){
+    public Telefone1DTO paraTelefoneDTO(Telefone1 telefone){
         return Telefone1DTO.builder()
-                .numero(dto.getNumero())
-                .ddd(dto.getDdd())
+                .id(telefone.getId())
+                .ddd(telefone.getDdd())
+                .numero(telefone.getNumero())
+                .build();
+    }
+
+    public Usuario1 updateUsuario(Usuario1DTO dto, Usuario1 entity) {
+        return Usuario1.builder()
+                .nome(dto.getNome() != null ? dto.getNome() : entity.getNome())
+                .id(entity.getId())
+                .senha(dto.getSenha() != null ? dto.getSenha() : entity.getSenha())
+                .email(dto.getEmail() != null ? dto.getEmail() : entity.getEmail())
+                .enderecos(entity.getEnderecos())
+                .telefones(entity.getTelefones())
+                .build();
+    }
+
+    public Endereco1 updateEndereco(Endereco1DTO dto, Endereco1 entity) {
+        return Endereco1.builder()
+                .id(entity.getId())
+                .rua(dto.getRua() != null ? dto.getRua() : entity.getRua())
+                .numero(dto.getNumero() != null ? dto.getNumero() : entity.getNumero())
+                .cidade(dto.getCidade() != null ? dto.getCidade() : entity.getCidade())
+                .complemento(dto.getComplemento() != null ? dto.getComplemento() : entity.getComplemento())
+                .cep(dto.getCep() != null ? dto.getCep() : entity.getCep())
+                .estado(dto.getEstado() != null ? dto.getEstado() : entity.getEstado())
+                .usuario_id(entity.getUsuario_id())
+                .build();
+    }
+
+    public Telefone1 updateTelefone(Telefone1DTO dto, Telefone1 entity){
+        return Telefone1.builder()
+                .id(entity.getId())
+                .ddd(dto.getDdd() != null ? dto.getDdd() : entity.getDdd())
+                .numero(dto.getNumero() != null ? dto.getNumero() : entity.getNumero())
+                .usuario_id(entity.getUsuario_id())
                 .build();
     }
 }
