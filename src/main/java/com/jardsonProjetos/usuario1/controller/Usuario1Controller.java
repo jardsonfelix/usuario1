@@ -1,6 +1,8 @@
 package com.jardsonProjetos.usuario1.controller;
 
 import com.jardsonProjetos.usuario1.business.Usuario1Service;
+import com.jardsonProjetos.usuario1.business.dto.Endereco1DTO;
+import com.jardsonProjetos.usuario1.business.dto.Telefone1DTO;
 import com.jardsonProjetos.usuario1.business.dto.Usuario1DTO;
 import com.jardsonProjetos.usuario1.infrastructure.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
@@ -48,4 +50,17 @@ public class Usuario1Controller {
                                                            @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(usuario1Service.atualizarDadosUsuario(dto, token));
     }
+
+    @PutMapping("/endereco")
+    public ResponseEntity<Endereco1DTO> atualizaEndereco(@RequestBody Endereco1DTO dto,
+                                                         @RequestParam("id") Long id){
+        return ResponseEntity.ok(usuario1Service.atualizaEndereco(id, dto));
+    }
+
+    @PutMapping("/telefone")
+    public ResponseEntity<Telefone1DTO> atualizaTelefone(@RequestBody Telefone1DTO dto,
+                                                         @RequestParam("id") Long id){
+        return ResponseEntity.ok(usuario1Service.atualizaTelefone(id, dto));
+    }
+
 }

@@ -1,7 +1,11 @@
 package com.jardsonProjetos.usuario1.business;
 
 import com.jardsonProjetos.usuario1.business.converter.Usuario1Converter;
+import com.jardsonProjetos.usuario1.business.dto.Endereco1DTO;
+import com.jardsonProjetos.usuario1.business.dto.Telefone1DTO;
 import com.jardsonProjetos.usuario1.business.dto.Usuario1DTO;
+import com.jardsonProjetos.usuario1.infrastructure.entity.Endereco1;
+import com.jardsonProjetos.usuario1.infrastructure.entity.Telefone1;
 import com.jardsonProjetos.usuario1.infrastructure.entity.Usuario1;
 import com.jardsonProjetos.usuario1.infrastructure.exceptions.ConflictException;
 import com.jardsonProjetos.usuario1.infrastructure.exceptions.ResourceNotFoundException;
@@ -71,5 +75,21 @@ public class Usuario1Service {
                 new ResourceNotFoundException("Email não localizado!"));
         Usuario1 usuarioAtualizado = usuario1Converter.updateUsuario(dto, usuario);
         return usuario1Converter.paraUsuarioDTO(usuario1Repository.save(usuarioAtualizado));
+    }
+
+    public Endereco1DTO atualizaEndereco(Long idEndereco, Endereco1DTO endereco1DTO){
+        Endereco1 entity = endereco1Repository.findById(idEndereco).orElseThrow(
+                ()-> new ResourceNotFoundException("Id não encontrado" + idEndereco));
+
+        Endereco1 endereco = usuario1Converter.updateEndereco(endereco1DTO, entity);
+        return usuario1Converter.paraEnderecoDTO(endereco1Repository.save(endereco));
+    }
+
+    public Telefone1DTO atualizaTelefone(Long idTelefone, Telefone1DTO telefone1DTO){
+        Telefone1 entity = telefone1Repository.findById(idTelefone).orElseThrow(
+                ()-> new ResourceNotFoundException("Id não localizado" +  idTelefone));
+
+        Telefone1 telephone = usuario1Converter.updateTelefone(telefone1DTO, entity);
+        return usuario1Converter.paraTelefoneDTO(telefone1Repository.save(telephone));
     }
 }
