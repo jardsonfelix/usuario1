@@ -1,0 +1,23 @@
+package com.jardsonProjetos.usuario1.infrastructure.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name="telefone")
+@Builder
+public class Telefone1 {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name="numero", length = 15)
+    private String numero;
+    @Column(name="ddd", length = 3)
+    private String ddd;
+    @Column(name="usuario_id")
+    private Long usuario_id;
+}
