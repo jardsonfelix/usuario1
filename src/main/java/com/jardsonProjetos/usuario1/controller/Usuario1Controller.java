@@ -63,4 +63,17 @@ public class Usuario1Controller {
         return ResponseEntity.ok(usuario1Service.atualizaTelefone(id, dto));
     }
 
+    @PostMapping("/endereco")
+    public ResponseEntity<Endereco1DTO> cadastroEndereco(@RequestBody Endereco1DTO dto,
+                                                         @RequestHeader("Authorization") String token){
+        return ResponseEntity.ok(usuario1Service.cadastroEndereco(token, dto));
+    }
+
+    @PostMapping("/telefone")
+    public ResponseEntity<Telefone1DTO> cadastroTelefone(@RequestBody Telefone1DTO dto,
+                                                         @RequestHeader("Authorization") String token){
+        return ResponseEntity.ok(usuario1Service.cadastroTelefone(token, dto));
+    }
+
+
 }

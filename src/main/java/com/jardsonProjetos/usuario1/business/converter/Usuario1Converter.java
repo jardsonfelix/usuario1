@@ -123,4 +123,25 @@ public class Usuario1Converter {
                 .usuario_id(entity.getUsuario_id())
                 .build();
     }
+
+    public Endereco1 paraEnderecoEtity(Endereco1DTO dto, Long idUsuario){
+        return Endereco1.builder()
+                .rua(dto.getRua())
+                .cidade(dto.getCidade())
+                .cep(dto.getCep())
+                .complemento(dto.getComplemento())
+                .estado(dto.getEstado())
+                .numero(dto.getNumero())
+                .usuario_id(idUsuario)
+                .build();
+    }
+
+    public Telefone1 paraTelefoneEntity(Telefone1DTO dto, Long idUsuario){
+        return Telefone1.builder()
+                .ddd(dto.getDdd())
+                .numero(dto.getNumero())
+                .usuario_id(idUsuario)
+                .build();
+
+    }
 }
